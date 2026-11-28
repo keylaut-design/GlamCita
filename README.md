@@ -1,28 +1,31 @@
-# GlamCita 💅
+# GlamCita
 
-App de citas para salón de uñas hecha con **Ionic 9 + Angular 22** (Programación de Dispositivos Móviles, Semana 3 — UAPA).
+App de citas para un salón de uñas, hecha con Ionic y Angular para la asignatura Programación de Dispositivos Móviles (UAPA).
 
 ## Pantallas
-- **Inicio:** próxima cita, promoción del día, servicios y accesos rápidos.
-- **Mis citas:** lista de citas con swipe para eliminar y menú contextual con long-press.
-- **Galería de diseños:** tarjetas de diseños, zoom con dos dedos y favoritos.
+
+- Inicio: próxima cita, promoción del día, servicios y accesos rápidos.
+- Mis citas: lista de citas. Se pueden eliminar deslizando y tienen menú al mantener presionado.
+- Galería de diseños: fotos de diseños con zoom y favoritos.
 
 ## Gestos
-| Gesto | Dónde | Componente |
+
+| Gesto | Pantalla | Cómo lo hice |
 |---|---|---|
-| Swipe para eliminar | Mis citas | `ion-item-sliding` |
-| Pull-to-refresh | Inicio, Mis citas, Galería | `ion-refresher` |
-| Pinch / zoom | Visor de diseño | touch events + `GestureController` |
-| Long-press | Mis citas | pointer events + `ActionSheetController` |
+| Swipe para eliminar | Mis citas | ion-item-sliding |
+| Pull-to-refresh | Inicio, Mis citas y Galería | ion-refresher |
+| Pinch / zoom | Galería (vista ampliada) | touch events y GestureController |
+| Long-press | Mis citas | pointer events y ActionSheetController |
 
 ## Menú
-`ion-menu` con logo, nombre e iconos, dentro de `ion-split-pane` (fijo en tablet/computadora).
 
-## Cómo ejecutarla
-```bash
+Menú lateral con ion-menu (logo, nombre e iconos). En tablet o computadora queda fijo con ion-split-pane.
+
+## Cómo correrla
+
+```
 npm install
 ionic serve
 ```
 
-
-**Autora:** Keila Maciel Ulloa Tavarez — 100064171
+Keila Maciel Ulloa Tavarez, 100064171
