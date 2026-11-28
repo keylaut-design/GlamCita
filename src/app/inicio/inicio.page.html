@@ -1,0 +1,77 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Inicio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- GESTO 2: Pull-to-refresh para cargar la promoción del día -->
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content pullingIcon="chevron-down-circle-outline" pullingText="Desliza para ver nuevas promociones"
+      refreshingSpinner="crescent" refreshingText="Buscando promociones..."></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- COMPONENTE 1: ion-card de bienvenida con la próxima cita -->
+  <ion-card class="bienvenida">
+    <ion-card-header>
+      <ion-card-subtitle>¡Hola, Keila! 💅</ion-card-subtitle>
+      <ion-card-title>Tu próxima cita</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      @if (proxima; as c) {
+        <p class="servicio">{{ c.servicio }}</p>
+        <p><ion-icon name="calendar-outline"></ion-icon> {{ c.fecha }} · {{ c.hora }}</p>
+        <p><ion-icon name="person-outline"></ion-icon> Con {{ c.tecnica }}</p>
+      } @else {
+        <p>No tienes citas pendientes. Toca el botón + para agendar.</p>
+      }
+    </ion-card-content>
+    <ion-button fill="clear" color="light" routerLink="/citas">Ver mis citas</ion-button>
+  </ion-card>
+
+  <!-- COMPONENTE 2: ion-card con la promoción del día (cambia con el refresher) -->
+  <ion-card color="light">
+    <ion-card-header>
+      <ion-card-subtitle><ion-icon name="pricetag-outline"></ion-icon> Promoción del día</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>{{ promo }}</ion-card-content>
+  </ion-card>
+
+  <!-- COMPONENTE 3: ion-list con los servicios del salón -->
+  <ion-list inset="true">
+    <ion-list-header>
+      <ion-label>Servicios</ion-label>
+    </ion-list-header>
+    @for (s of datos.servicios; track s.nombre) {
+      <ion-item button detail="true" (click)="agendar(s.nombre)">
+        <ion-icon slot="start" [name]="s.icono" color="primary"></ion-icon>
+        <ion-label>
+          <h2>{{ s.nombre }}</h2>
+          <p>{{ s.duracion }}</p>
+        </ion-label>
+        <ion-note slot="end" color="primary">US${{ s.precio }}</ion-note>
+      </ion-item>
+    }
+  </ion-list>
+
+  <!-- COMPONENTE 4: ion-fab con acciones rápidas -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button color="primary">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button color="success" (click)="agendar('Manicure clásico')" title="Agendar cita">
+        <ion-icon name="calendar"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button color="tertiary" (click)="mensaje('Abriendo WhatsApp del salón...')" title="WhatsApp">
+        <ion-icon name="logo-whatsapp"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button color="warning" (click)="mensaje('Llamando al salón...')" title="Llamar">
+        <ion-icon name="call"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Mis citas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- GESTO 2: Pull-to-refresh para sincronizar las citas -->
+  <ion-refresher slot="fixed" (ionRefresh)="sincronizar($event)">
+    <ion-refresher-content pullingIcon="chevron-down-circle-outline" pullingText="Desliza para sincronizar"
+      refreshingSpinner="crescent" refreshingText="Sincronizando citas..."></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- COMPONENTE 1: ion-card con la ayuda de gestos -->
+  <ion-card color="light" class="ayuda">
+    <ion-card-content>
+      <ion-icon name="hand-left-outline"></ion-icon>
+      Desliza una cita a la izquierda para eliminarla o mantenla presionada para ver más opciones.
+    </ion-card-content>
+  </ion-card>
+
+  <!-- COMPONENTE 2 y 3: ion-list + ion-item-sliding -->
+  <ion-list>
+    @for (c of datos.citas; track c.id) {
+      <!-- GESTO 1: Swipe para eliminar (ionSwipe = deslizamiento completo) -->
+      <ion-item-sliding #sliding (ionSwipe)="eliminar(c.id)">
+        <ion-item-options side="start">
+          <ion-item-option color="warning" (click)="reprogramar(c, sliding)">
+            <ion-icon slot="icon-only" name="time-outline"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+
+        <!-- GESTO 4: Long-press (data-cita la usa el GestureController) -->
+        <ion-item class="cita" [attr.data-cita]="c.id">
+          <div class="fecha" slot="start">
+            <span class="dia">{{ c.fecha.split(' ')[1] }}</span>
+            <span class="mes">{{ c.fecha.split(' ')[2] }}</span>
+          </div>
+          <ion-label>
+            <h2>{{ c.servicio }}</h2>
+            <p>{{ c.fecha }} · {{ c.hora }}</p>
+            <p>Técnica: {{ c.tecnica }}</p>
+          </ion-label>
+          <ion-note slot="end" color="primary">US${{ c.precio }}</ion-note>
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option color="danger" expandable="true" (click)="eliminar(c.id)">
+            <ion-icon slot="icon-only" name="trash"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    } @empty {
+      <ion-item><ion-label class="ion-text-center">No tienes citas. Toca + para agendar.</ion-label></ion-item>
+    }
+  </ion-list>
+
+  <!-- COMPONENTE 4: ion-fab para agendar una cita nueva -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="agregar()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,7 @@
+{
+  "name": "GlamCita",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

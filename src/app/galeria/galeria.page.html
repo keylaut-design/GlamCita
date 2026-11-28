@@ -1,0 +1,70 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Galería de diseños</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- GESTO 2: Pull-to-refresh para cargar diseños nuevos -->
+  <ion-refresher slot="fixed" (ionRefresh)="cargarNuevos($event)">
+    <ion-refresher-content pullingIcon="chevron-down-circle-outline" pullingText="Desliza para ver diseños nuevos"
+      refreshingSpinner="crescent" refreshingText="Cargando diseños..."></ion-refresher-content>
+  </ion-refresher>
+
+  <p class="ayuda ion-padding-horizontal"><ion-icon name="search-outline"></ion-icon> Toca un diseño y usa dos dedos para hacer zoom.</p>
+
+  <!-- COMPONENTE 1: ion-card por cada diseño -->
+  <div class="rejilla">
+    @for (d of visibles; track d.id) {
+      <ion-card button (click)="abrir(d)">
+        <img [src]="d.imagen" [alt]="d.nombre" />
+        <ion-card-header>
+          <ion-card-title>{{ d.nombre }}</ion-card-title>
+          <ion-card-subtitle>Desde US${{ d.precio }}</ion-card-subtitle>
+        </ion-card-header>
+        @if (d.favorito) {
+          <ion-icon class="corazon" name="heart" color="danger"></ion-icon>
+        }
+      </ion-card>
+    }
+  </div>
+
+  <!-- COMPONENTE 2: ion-list con las técnicas que hacen cada diseño -->
+  <ion-list inset="true">
+    <ion-list-header><ion-label>Técnicas disponibles</ion-label></ion-list-header>
+    <ion-item><ion-avatar slot="start"><img src="assets/logo.svg" alt="" /></ion-avatar><ion-label><h3>Ana</h3><p>Gel y francesa</p></ion-label></ion-item>
+    <ion-item><ion-avatar slot="start"><img src="assets/logo.svg" alt="" /></ion-avatar><ion-label><h3>Carla</h3><p>Acrílicas y ombré</p></ion-label></ion-item>
+    <ion-item><ion-avatar slot="start"><img src="assets/logo.svg" alt="" /></ion-avatar><ion-label><h3>Luisa</h3><p>Diseños florales y mármol</p></ion-label></ion-item>
+  </ion-list>
+
+  <!-- COMPONENTE 3: ion-fab para filtrar favoritos -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button [color]="soloFavoritos ? 'danger' : 'primary'" (click)="alternarFavoritos()">
+      <ion-icon [name]="soloFavoritos ? 'heart' : 'heart-outline'"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- Vista ampliada con GESTO 3: Pinch/Zoom -->
+  <ion-modal [isOpen]="!!seleccionado" (didPresent)="activarZoom()" (didDismiss)="cerrar()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="dark">
+          <ion-title>{{ seleccionado?.nombre }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="favorito()"><ion-icon slot="icon-only" [name]="seleccionado?.favorito ? 'heart' : 'heart-outline'"></ion-icon></ion-button>
+            <ion-button (click)="cerrar()"><ion-icon slot="icon-only" name="close"></ion-icon></ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content color="dark" [scrollY]="false">
+        <div class="visor" id="visor">
+          <img id="imagen-zoom" [src]="seleccionado?.imagen" [alt]="seleccionado?.nombre" />
+        </div>
+        <div class="escala">Zoom: {{ escala.toFixed(1) }}x · doble toque para restablecer</div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

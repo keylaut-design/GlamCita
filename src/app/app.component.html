@@ -1,0 +1,52 @@
+<ion-app>
+  <!-- ion-split-pane: en tablet/escritorio (>= 992px) el menú queda siempre visible -->
+  <ion-split-pane contentId="main-content" when="lg">
+    <ion-menu contentId="main-content" type="overlay" menuId="principal">
+      <!-- Encabezado del menú con logo y nombre de la app -->
+      <ion-header class="ion-no-border">
+        <ion-toolbar color="primary" class="menu-header">
+          <div class="marca">
+            <img src="assets/logo.svg" alt="Logo GlamCita" />
+            <div>
+              <h1>GlamCita</h1>
+              <p>Tu salón de uñas en el bolsillo</p>
+            </div>
+          </div>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-list lines="none">
+          <ion-list-header>Navegación</ion-list-header>
+          @for (p of appPages; track p.url) {
+            <ion-menu-toggle auto-hide="false">
+              <ion-item routerDirection="root" [routerLink]="[p.url]" detail="false" routerLinkActive="selected">
+                <ion-icon aria-hidden="true" slot="start" [name]="p.icon"></ion-icon>
+                <ion-label>{{ p.title }}</ion-label>
+                @if (p.badge) {
+                  <ion-badge slot="end" color="secondary">{{ p.badge() }}</ion-badge>
+                }
+              </ion-item>
+            </ion-menu-toggle>
+          }
+        </ion-list>
+        <ion-list lines="none">
+          <ion-list-header>Salón</ion-list-header>
+          <ion-item>
+            <ion-icon slot="start" name="time-outline"></ion-icon>
+            <ion-label>Lun a sáb · 9:00 a. m. – 7:00 p. m.</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon slot="start" name="location-outline"></ion-icon>
+            <ion-label>Tamboril, Santiago</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+      <ion-footer class="ion-no-border">
+        <ion-toolbar>
+          <ion-note class="ion-padding-start">© 2026 SmerlinKCloud · Keila Ulloa</ion-note>
+        </ion-toolbar>
+      </ion-footer>
+    </ion-menu>
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>

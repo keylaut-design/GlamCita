@@ -1,0 +1,9 @@
+.bienvenida {
+  --background: linear-gradient(135deg, #ff7aa8, #b5179e);
+  --color: #fff;
+  background: linear-gradient(135deg, #ff7aa8, #b5179e);
+  color: #fff;
+  ion-card-title, ion-card-subtitle { color: #fff; }
+  .servicio { font-size: 18px; font-weight: 700; }
+  p { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+}

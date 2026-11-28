@@ -1,0 +1,11 @@
+.ayuda ion-card-content { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.ayuda ion-icon { font-size: 26px; color: var(--ion-color-primary); flex-shrink: 0; }
+.fecha {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 52px; height: 52px; border-radius: 12px; margin-right: 12px;
+  background: rgba(var(--ion-color-primary-rgb), .12); color: var(--ion-color-primary);
+  .dia { font-size: 20px; font-weight: 700; line-height: 1; }
+  .mes { font-size: 12px; text-transform: uppercase; }
+}
+ion-item.cita { transition: transform .2s, --background .2s; }
+ion-item.cita.presionando { --background: rgba(var(--ion-color-primary-rgb), .10); transform: scale(.98); }
