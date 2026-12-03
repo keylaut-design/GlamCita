@@ -9,3 +9,6 @@
 }
 ion-item.cita { transition: transform .2s, --background .2s; }
 ion-item.cita.presionando { --background: rgba(var(--ion-color-primary-rgb), .10); transform: scale(.98); }
+
+.estado-cita{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:11px}
+.offline ion-card-content{display:flex;gap:8px;align-items:center;font-weight:600}

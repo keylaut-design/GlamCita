@@ -14,6 +14,16 @@
       refreshingSpinner="crescent" refreshingText="Sincronizando citas..."></ion-refresher-content>
   </ion-refresher>
 
+  <!-- Aviso del modo offline -->
+  @if (!red.enLinea()) {
+    <ion-card color="warning" class="offline">
+      <ion-card-content>
+        <ion-icon name="cloud-offline-outline"></ion-icon>
+        Estás sin conexión, tus datos se guardarán localmente. Se enviarán al salón cuando vuelva el internet.
+      </ion-card-content>
+    </ion-card>
+  }
+
   <!-- COMPONENTE 1: ion-card con la ayuda de gestos -->
   <ion-card color="light" class="ayuda">
     <ion-card-content>
@@ -43,8 +53,14 @@
             <h2>{{ c.servicio }}</h2>
             <p>{{ c.fecha }} · {{ c.hora }}</p>
             <p>Técnica: {{ c.tecnica }}</p>
+            <!-- Estado de la cita en el modo offline -->
+            @if (c.sincronizada) {
+              <ion-badge color="success" class="estado-cita"><ion-icon name="cloud-done-outline"></ion-icon> Sincronizada</ion-badge>
+            } @else {
+              <ion-badge color="warning" class="estado-cita"><ion-icon name="cloud-upload-outline"></ion-icon> Pendiente de sincronizar</ion-badge>
+            }
           </ion-label>
-          <ion-note slot="end" color="primary">US${{ c.precio }}</ion-note>
+          <ion-note slot="end" color="primary">RD${{ c.precio | number }}</ion-note>
         </ion-item>
 
         <ion-item-options side="end">

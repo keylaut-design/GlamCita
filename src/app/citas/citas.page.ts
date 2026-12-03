@@ -1,6 +1,8 @@
 import { ChangeDetectorRef, Component, ElementRef, OnDestroy } from '@angular/core';
 import { ActionSheetController, IonItemSliding, RefresherCustomEvent, ToastController } from '@ionic/angular/lazy';
 import { Cita, DatosService } from '../datos.service';
+import { NetworkService } from '../servicios/network.service';
+import { SincronizacionService } from '../servicios/sincronizacion.service';
 
 @Component({
   selector: 'app-citas',
@@ -18,6 +20,8 @@ export class CitasPage implements OnDestroy {
     private toastCtrl: ToastController,
     private host: ElementRef,
     private cdr: ChangeDetectorRef,
+    public red: NetworkService,
+    private sync: SincronizacionService,
   ) {}
 
   ionViewDidEnter() {
@@ -96,16 +100,19 @@ export class CitasPage implements OnDestroy {
   }
 
   // GESTO 2: Pull-to-refresh
-  sincronizar(event: RefresherCustomEvent) {
-    setTimeout(() => {
-      this.mensaje('Citas sincronizadas con el salón');
-      event.target.complete();
-    }, 1500);
+  // Pull-to-refresh: sincronización manual (además de la automática al reconectar)
+  async sincronizar(event: RefresherCustomEvent) {
+    if (!this.red.enLinea()) {
+      this.mensaje('Sin conexión: tus citas siguen guardadas en el teléfono');
+    } else if (!(await this.sync.sincronizar())) {
+      this.mensaje('Todo está al día');
+    }
+    event.target.complete();
   }
 
-  agregar() {
-    const c = this.datos.nuevaCita();
-    this.mensaje(`Cita agendada: ${c.servicio}, ${c.fecha}`);
+  // Agendar: con o sin internet. Sin conexión la cita queda guardada en el teléfono como pendiente.
+  async agregar() {
+    await this.sync.agendar();
     setTimeout(() => this.activarLongPress(), 100);
   }
 

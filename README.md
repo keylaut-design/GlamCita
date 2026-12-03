@@ -29,3 +29,14 @@ ionic serve
 ```
 
 Keila Maciel Ulloa Tavarez, 100064171
+
+
+## Semana 4: Conectividad y modo offline
+
+- **Detector de red** (`src/app/servicios/network.service.ts`): usa `@capacitor/network` con `Network.getStatus()` y el evento `networkStatusChange` para saber en tiempo real si hay conexión.
+- **Indicador visual** (`src/app/estado-red/`): muestra "En línea", "Sin conexión" o "Sincronizando..." en todas las pantallas.
+- **Almacenamiento local** (`src/app/servicios/almacen.service.ts`): guarda las citas con `@ionic/storage`, así no se pierden sin internet ni al cerrar la app.
+- **Sincronización** (`src/app/servicios/sincronizacion.service.ts`): las citas creadas sin conexión quedan como "Pendiente de sincronizar" y se envían solas cuando vuelve la red. También se puede sincronizar deslizando hacia abajo en Mis citas.
+- Los precios se muestran en pesos dominicanos (RD$) y la galería usa fotos reales de diseños.
+
+Dependencias nuevas: `npm install @capacitor/network @ionic/storage`
